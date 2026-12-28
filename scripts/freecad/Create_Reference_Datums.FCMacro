@@ -81,7 +81,6 @@ for obj in root.Group:
         obj.ViewObject.LineWidth = 2.0
         obj.ViewObject.PointSize = 8.0
 
-App.ActiveDocument = doc
 Gui.activeDocument().activeView().viewAxonometric()
 Gui.activeDocument().activeView().fitAll()
 
