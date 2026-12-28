@@ -1,0 +1,77 @@
+# VAZ-21114 — core construction datums only
+# Run in FreeCAD. This does NOT create a cylinder block or a complete engine.
+# Sources: SRC-0007 (82 mm bore, 75.6 mm stroke, 197.1 mm deck height,
+# M12x1.25 head fastener thread); SRC-0008 (provisional 89 mm pitch).
+
+import FreeCAD as App
+import Part
+
+DOC_NAME = "VAZ21114_CORE_DATUMS"
+BORE_DIAMETER = 82.0
+BORE_RADIUS = BORE_DIAMETER / 2.0
+STROKE = 75.6
+CRANK_THROW = STROKE / 2.0
+DECK_HEIGHT = 197.1
+CYLINDER_PITCH = 89.0
+CYLINDER_COUNT = 4
+
+doc = App.newDocument(DOC_NAME)
+root = doc.addObject("App::DocumentObjectGroup", "EngineReferenceOnly")
+root.Label = "REFERENCE ONLY — VAZ-21114 core datums"
+
+def add_shape(name, label, shape, status, note):
+    obj = doc.addObject("Part::Feature", name)
+    obj.Label = label
+    obj.Shape = shape
+    obj.addProperty("App::PropertyString", "EvidenceStatus", "Evidence")
+    obj.EvidenceStatus = status
+    obj.addProperty("App::PropertyString", "SourceNote", "Evidence")
+    obj.SourceNote = note
+    root.addObject(obj)
+    return obj
+
+def add_line(name, label, p1, p2, note):
+    return add_shape(name, label,
+        Part.makeLine(App.Vector(*p1), App.Vector(*p2)),
+        "REFERENCE_BASED", note)
+
+def add_vertex(name, label, x, y, z, note):
+    return add_shape(name, label, Part.Vertex(App.Vector(x, y, z)),
+        "REFERENCE_BASED", note)
+
+# Local engine frame: X along crankshaft/cylinder row, Y transverse,
+# Z along cylinder axes. Origin is centered between cylinders 2 and 3.
+crank_axis = add_line("CrankshaftAxis", "Crankshaft axis (local X)",
+    (-220, 0, 0), (220, 0, 0),
+    "Construction datum only; crankshaft bearing positions are not modeled.")
+deck_line = add_line("DeckHeightGauge", "Block deck height gauge 197.1 mm",
+    (0, 0, 0), (0, 0, DECK_HEIGHT),
+    "Nominal distance from crankshaft axis to upper deck; source SRC-0007.")
+
+for index in range(CYLINDER_COUNT):
+    x = (index - (CYLINDER_COUNT - 1) / 2.0) * CYLINDER_PITCH
+    add_vertex("CylinderAxis_%d" % (index + 1),
+        "Cylinder %d axis datum" % (index + 1), x, 0, 0,
+        "Cylinder center from provisional 89 mm pitch; verify against factory drawing.")
+    add_line("CylinderAxisLine_%d" % (index + 1),
+        "Cylinder %d axis to deck" % (index + 1),
+        (x, 0, 0), (x, 0, DECK_HEIGHT),
+        "Construction axis; cylinder bore nominal diameter 82 mm.")
+    circle = Part.makeCircle(BORE_RADIUS, App.Vector(x, 0, DECK_HEIGHT), App.Vector(0, 0, 1))
+    add_shape("BoreReference_%d" % (index + 1),
+        "Cylinder %d bore reference circle Ø82" % (index + 1), circle,
+        "REFERENCE_BASED", "Nominal bore only; not a machined bore solid.")
+
+add_line("CrankThrowGauge", "Crank throw radius gauge 37.8 mm",
+    (0, 0, 0), (0, 0, CRANK_THROW),
+    "Half of nominal 75.6 mm piston stroke; gauge only, not crank geometry.")
+
+doc.recompute()
+for obj in root.Group:
+    if hasattr(obj, "ViewObject"):
+        obj.ViewObject.LineWidth = 2.0
+        obj.ViewObject.PointSize = 8.0
+
+Gui.activeDocument().activeView().viewAxonometric()
+Gui.activeDocument().activeView().fitAll()
+print("Created VAZ-21114 construction datums only. Save manually as FCStd.")
