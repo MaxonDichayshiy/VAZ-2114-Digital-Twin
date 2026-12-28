@@ -1,0 +1,15 @@
+system,subsystem,inventory_status,parts_identified,parts_modeled,parts_verified,assembly_status,open_questions
+BODY,Body-in-white,not_started,0,0,0,not_started,Factory datum and body panel source set required
+BODY,Doors and closures,not_started,0,0,0,not_started,Identify left/right and year variants
+EXTERIOR,Exterior equipment,not_started,0,0,0,not_started,Verify Lux equipment on target vehicle
+INTERIOR,Interior and seats,not_started,0,0,0,not_started,Verify trim and upholstery variants
+ENGINE,VAZ-21114,not_started,0,0,0,not_started,Confirm engine code on target vehicle
+TRANSMISSION,Clutch and gearbox,not_started,0,0,0,not_started,Confirm gearbox variant and interfaces
+SUSPENSION,Front suspension,not_started,0,0,0,not_started,Factory dimensions and component applicability required
+SUSPENSION,Rear suspension,not_started,0,0,0,not_started,Factory dimensions and component applicability required
+STEERING,Steering system,not_started,0,0,0,not_started,Identify steering variant and hardware
+BRAKES,Brake system,not_started,0,0,0,not_started,Identify system variant and hardware
+ELECTRICAL,Wiring and equipment,not_started,0,0,0,not_started,Applicable wiring diagrams required
+FUEL,Fuel system,not_started,0,0,0,not_started,Identify tank and line variants
+EXHAUST,Exhaust system,not_started,0,0,0,not_started,Identify applicable exhaust configuration
+FASTENERS,Standard hardware,not_started,0,0,0,not_started,Build canonical fastener library from verified specifications
