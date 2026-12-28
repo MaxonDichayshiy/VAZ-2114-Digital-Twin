@@ -1,0 +1,8 @@
+survey_id,component_or_datum,measurement_id,measurement_type,datum_A,datum_B,nominal_value,measured_value,unit,instrument,instrument_accuracy,method,environment,repeat_count,standard_deviation,uncertainty,photo_or_scan_ref,operator_notes,privacy_review
+SURVEY-001,Vehicle identity,ID-01,configuration,,,,,,visual inspection,,,,,,,,,Keep VIN and registration out of public repository
+SURVEY-001,Front axle datum,AXLE-F,coordinate,,,,,mm,,,,,,,,,Define from wheel/hub centers; record both sides and wheel condition
+SURVEY-001,Rear axle datum,AXLE-R,coordinate,,,,,mm,,,,,,,,,Define from wheel/hub centers; record both sides and wheel condition
+SURVEY-001,Longitudinal centerline,CENTERLINE,alignment,,,,,mm,,,,,,,,,Establish from multiple symmetric chassis/body datums
+SURVEY-001,Body control point,BCP-001,3D coordinate,,,,,mm,,,,,,,,,Record exact physical feature and repeat measurements
+SURVEY-001,Panel gap,PANEL-GAP-001,gap,,,,,mm,,,,,,,,,Record location, direction and several positions along gap
+SURVEY-001,Component marking,MARK-001,identification,,,,,,,,,,,,,,,Photograph marking; redact personal/vehicle identifiers before public upload
