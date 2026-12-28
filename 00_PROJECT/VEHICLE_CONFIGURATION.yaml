@@ -1,0 +1,45 @@
+project:
+  name: "VAZ-2114 Digital Twin"
+  repository: "MaxonDichayshiy/VAZ-2114-Digital-Twin"
+  scale: 1.0
+  status: "target_configuration_unverified"
+
+vehicle:
+  manufacturer: "AVTOVAZ"
+  model: "VAZ-2114"
+  model_year_target: 2012
+  trim_target: "Lux"
+  vin: null
+  body_style: "5-door hatchback"
+
+powertrain:
+  engine_code_target: "VAZ-21114"
+  displacement_l: 1.6
+  cylinder_count: 4
+  valve_count: 8
+  fuel_type: "gasoline"
+  fitment_status: "requires_vehicle_specific_verification"
+  gearbox_code: null
+  gearbox_status: "unknown"
+
+dimensions:
+  source_status: "not_yet_verified_for_this_vehicle"
+  units: "mm"
+  overall_length: null
+  overall_width: null
+  overall_height: null
+  wheelbase: null
+  front_track: null
+  rear_track: null
+
+equipment:
+  trim_name: "Lux"
+  verified_features: []
+  verification_policy: "Add a feature only with vehicle-specific evidence, applicability and confidence."
+
+configuration_rules:
+  - "Do not infer engine fitment from model year alone."
+  - "Confirm engine code from vehicle markings or reliable vehicle documents."
+  - "Confirm trim equipment by physical inspection or VIN-linked documentation."
+  - "Keep conflicting catalog applicability notes visible."
+  - "Null means unknown, not absent."
