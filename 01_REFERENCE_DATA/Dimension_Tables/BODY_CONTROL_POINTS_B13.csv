@@ -1,0 +1,9 @@
+point_id,description,source_id,source_location,coordinate_status,confidence,notes
+B13-01,Front bolt axis of front suspension stay,SRC-0002,Figure B.13 sheet 24,not_digitized,REFERENCE_BASED,Point identity transcribed; exact XYZ not derived from text extraction
+B13-02,Front powertrain mount,SRC-0002,Figure B.13 sheet 24,not_digitized,REFERENCE_BASED,Point identity transcribed; exact XYZ not derived from text extraction
+B13-03,Left powertrain mount,SRC-0002,Figure B.13 sheet 24,not_digitized,REFERENCE_BASED,Point identity transcribed; exact XYZ not derived from text extraction
+B13-04,Center of upper front strut joint,SRC-0002,Figure B.13 sheet 24,not_digitized,REFERENCE_BASED,Point identity transcribed; exact XYZ not derived from text extraction
+B13-05,Center of front suspension arm joint,SRC-0002,Figure B.13 sheet 24,not_digitized,REFERENCE_BASED,Point identity transcribed; exact XYZ not derived from text extraction
+B13-06,Rear powertrain mount,SRC-0002,Figure B.13 sheet 24,not_digitized,REFERENCE_BASED,Point identity transcribed; exact XYZ not derived from text extraction
+B13-07,Axis of rear suspension arm rear mounting bolt,SRC-0002,Figure B.13 sheet 24,not_digitized,REFERENCE_BASED,Point identity transcribed; exact XYZ not derived from text extraction
+B13-08,Center of upper rear shock absorber mount,SRC-0002,Figure B.13 sheet 24,not_digitized,REFERENCE_BASED,Point identity transcribed; exact XYZ not derived from text extraction
