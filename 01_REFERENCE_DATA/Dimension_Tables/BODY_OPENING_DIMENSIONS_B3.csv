@@ -1,0 +1,5 @@
+dimension_id,value_mm,tolerance_mm,feature,source_id,source_location,interpretation_status,notes
+B3-A,1290,4,rear opening diagonal dimension A,SRC-0002,Figure B.3 sheet 15,transcribed_from_factory_repair_drawing,Use as a body opening check dimension; not sufficient to define full 3D opening geometry
+B3-B,605,5,rear opening dimension B,SRC-0002,Figure B.3 sheet 15,transcribed_from_factory_repair_drawing,Use as a body opening check dimension; exact endpoints follow drawing arrows
+B3-GAP-01,7,2,hood-to-adjacent-panel gap shown in plan view,SRC-0002,Figure B.3 sheet 15,transcribed_from_factory_repair_drawing,Gap tolerance callout; verify exact local position against drawing
+B3-GAP-02,12,2,rear lamp/adjacent panel gap shown in side view,SRC-0002,Figure B.3 sheet 15,transcribed_from_factory_repair_drawing,Gap tolerance callout; verify exact local position against drawing
