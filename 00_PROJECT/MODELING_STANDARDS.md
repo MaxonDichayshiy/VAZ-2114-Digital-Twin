@@ -1,41 +1,42 @@
-# Modeling Standards
+# Стандарты моделирования
 
-## Independent part rule
-Every distinct physical component receives its own stable ID and native CAD document. Model geometry in the part's local coordinate frame. Do not create final component geometry inside a large assembly.
+## Правило самостоятельной детали
+Каждый самостоятельный физический компонент получает постоянный ID и отдельный исходный CAD-документ. Геометрия строится в локальной системе координат детали. Не создавать финальную геометрию компонентов непосредственно внутри крупной сборки.
 
-Keep a multi-piece mechanism as multiple parts when physical construction, movement, material, serviceability or interfaces make that distinction meaningful.
+Механизм из нескольких частей сохраняется многокомпонентным, если это соответствует физической конструкции, движению, материалам, обслуживанию или интерфейсам.
 
-## Reuse
-- One canonical definition per genuinely identical part.
-- Multiple occurrences are assembly instances referencing that definition.
-- Variants receive separate IDs when geometry, dimensions, material, finish or applicability differs.
-- Do not merge left/right parts merely because they look similar.
-- Model a unique fastener specification once and reuse it by instance.
+## Повторное использование
+- Для действительно одинаковых деталей существует одна каноническая модель.
+- Несколько установленных экземпляров ссылаются на эту модель.
+- Варианты с отличающейся геометрией, размерами, материалом, покрытием или применяемостью получают отдельные ID.
+- Левую и правую детали не объединять только на основании внешнего сходства.
+- Каждую уникальную спецификацию крепежа моделировать один раз и повторно использовать экземплярами.
 
-## Geometry
-Prefer constrained sketches and feature-based solids. Use meaningful feature names. Preserve real holes, slots, bends, flanges, ribs, bosses, seats and interfaces. Cosmetic thread detail may be simplified only when documented and when fit/function requirements are unaffected. A monolithic placeholder must not stand in for a complex assembly.
+## Геометрия
+Предпочитать параметрические эскизы с ограничениями и историю операций. Давать операциям понятные имена. Сохранять реальные отверстия, пазы, гибы, отбортовки, рёбра, бобышки, посадочные поверхности и интерфейсы. Упрощать декоративную резьбу можно только при документировании и отсутствии влияния на требования посадки и функции. Условная монолитная деталь не заменяет сложный узел.
 
-## File naming and IDs
-Example filename: `BODY-DOOR-FRONT-LEFT-OUTER-PANEL.FCStd`
+## Имена и идентификаторы
+Пример ID: `BODY-DOOR-FRONT-LEFT-0001`. Идентификаторы неизменны. Устаревшие версии сохраняют историю жизненного цикла.
 
-Recommended ID pattern: `SYSTEM-SUBSYSTEM-PART-NNNN`. IDs are immutable. Superseded parts retain their IDs and lifecycle history.
+Имена файлов и программные идентификаторы могут оставаться латиницей для совместимости; описания, комментарии, паспорта, отчёты и инструкции — на русском языке.
 
-## Evidence confidence
-- `VERIFIED_FACTORY` — applicable factory engineering data
-- `VERIFIED_MEASURED` — target-vehicle measurement with method and uncertainty
-- `CROSS_CHECKED` — multiple independent reliable sources
-- `REFERENCE_BASED` — catalog, manual or calibrated reference
-- `APPROXIMATE` — provisional geometry with explicit uncertainty
-- `UNKNOWN` — insufficient evidence
+## Статусы достоверности
+- `VERIFIED_FACTORY` — подтверждено применимыми заводскими инженерными данными
+- `VERIFIED_MEASURED` — измерено на целевом автомобиле с указанием метода и погрешности
+- `CROSS_CHECKED` — подтверждено несколькими независимыми надёжными источниками
+- `REFERENCE_BASED` — основано на каталоге, руководстве или калиброванном эталоне
+- `APPROXIMATE` — предварительная геометрия с явной неопределённостью
+- `UNKNOWN` — данных недостаточно
 
-Record model-year, variant, market and other applicability caveats for every source.
+Для каждого источника фиксировать год, вариант, рынок и ограничения применяемости.
 
-## Validation
-For each part: solid validity, units, scale, orientation, key dimensions, interface geometry and unresolved assumptions.
-For each assembly: missing components, duplicate instances, fastener count/position where known, interference, clearances, degrees of freedom and motion limits where applicable. Produce a BOM and report.
+## Проверки
+Для детали: корректность твёрдого тела, единицы, масштаб, ориентация, ключевые размеры, интерфейсы и неразрешённые допущения.
 
-## Revisions
-Use semantic revisions. `0.1.0` is an early provisional revision; `1.0.0` is a verified baseline. Preserve source evidence and record changes.
+Для сборки: отсутствующие компоненты, дубли экземпляров, количество и расположение крепежа при известных данных, пересечения, зазоры, степени свободы и пределы движения. Формировать ведомость и отчёт.
 
-## Large files
-Use Git LFS for appropriate CAD and mesh binaries when enabled and within storage limits. Keep metadata, scripts and documentation as ordinary Git text. Do not commit caches, temporary exports or backups.
+## Версии
+Использовать семантические версии. Версия `0.1.0` — ранняя предварительная; `1.0.0` — проверенная базовая версия. Источники и история изменений сохраняются.
+
+## Крупные файлы
+Для подходящих CAD- и сеточных файлов использовать Git LFS при наличии и в пределах лимитов. Метаданные, скрипты и документацию хранить как обычные текстовые файлы. Не добавлять кэш, временные экспорты и резервные копии.
