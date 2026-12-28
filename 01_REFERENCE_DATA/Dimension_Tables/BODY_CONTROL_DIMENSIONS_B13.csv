@@ -1,0 +1,13 @@
+dimension_id,value_mm,dimension_direction,source_id,source_location,interpretation_status,notes
+B13-H-01,618,longitudinal,SRC-0002,Figure B.13 sheet 24,extension_lines_require_review,Printed horizontal dimension; do not assign to point coordinates until extension-line endpoints are mapped.
+B13-H-02,2062,longitudinal,SRC-0002,Figure B.13 sheet 24,extension_lines_require_review,Printed horizontal dimension; dimension-chain endpoint interpretation pending.
+B13-H-03,2460,longitudinal,SRC-0002,Figure B.13 sheet 24,reference_value,Printed overall longitudinal dimension; coincides numerically with published wheelbase but must not be assumed to share identical datum endpoints without checking the drawing.
+B13-H-04,173,longitudinal,SRC-0002,Figure B.13 sheet 24,extension_lines_require_review,Local front-area dimension; endpoints require drawing interpretation.
+B13-H-05,550,longitudinal,SRC-0002,Figure B.13 sheet 24,extension_lines_require_review,Local front-area dimension; endpoints require drawing interpretation.
+B13-V-01,706,transverse,SRC-0002,Figure B.13 sheet 24,extension_lines_require_review,Printed transverse dimension at front structure; endpoints require drawing interpretation.
+B13-V-02,590,transverse,SRC-0002,Figure B.13 sheet 24,extension_lines_require_review,Printed transverse dimension in front suspension region.
+B13-V-03,1040,transverse,SRC-0002,Figure B.13 sheet 24,extension_lines_require_review,Printed transverse dimension in front structure.
+B13-V-04,706,transverse,SRC-0002,Figure B.13 sheet 24,extension_lines_require_review,Second printed 706 dimension; separate dimension line and endpoints.
+B13-V-05,113,transverse,SRC-0002,Figure B.13 sheet 24,extension_lines_require_review,Local transverse offset near rear powertrain mount.
+B13-V-06,1013,transverse,SRC-0002,Figure B.13 sheet 24,extension_lines_require_review,Printed transverse dimension near rear powertrain mount.
+B13-V-07,1072,transverse,SRC-0002,Figure B.13 sheet 24,extension_lines_require_review,Printed transverse dimension in rear suspension region.
