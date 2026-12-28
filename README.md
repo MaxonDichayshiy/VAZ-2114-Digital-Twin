@@ -1,63 +1,70 @@
-# VAZ-2114 Digital Twin
+# Цифровой двойник ВАЗ-2114
 
-A high-fidelity, component-based digital twin project for a VAZ-2114 passenger car.
+Проект инженерного цифрового двойника конкретного автомобиля ВАЗ-2114 с детализацией до отдельных физических компонентов. Цель — параметрическая модель масштаба 1:1, пригодная для проверки геометрии, сопряжений, обслуживания и дальнейшего развития.
 
-> **Status: FOUNDATION / NOT YET VALIDATED.** This repository currently contains project rules and tracking documents. It does not yet contain a complete or dimensionally verified vehicle model.
+> **Текущий статус: подготовительная инженерная база.** В репозитории есть правила, исходные справочные данные и начальные макросы построения базовых систем координат. Полная геометрия автомобиля и проверенные физические детали пока не созданы.
 
-## Target configuration
+## Целевая конфигурация
 
-- Vehicle: VAZ-2114
-- Target model year: 2012
-- Target trim: Lux (equipment must be verified against the actual vehicle)
-- Target engine: VAZ-21114, 1.6 L, 8 valves (vehicle-specific fitment remains unverified)
-- CAD scale: 1:1
-- Native CAD: FreeCAD `.FCStd`
-- Neutral exchange: STEP
-- Visualization: STL, OBJ, GLB
+- Автомобиль: ВАЗ-2114
+- Целевой год: 2012
+- Комплектация: Люкс (фактический состав оснащения требует проверки)
+- Целевой двигатель: ВАЗ-21114, 1,6 л, 8 клапанов (установка на конкретном автомобиле пока не подтверждена)
+- Масштаб: 1:1
+- Основная CAD-система: FreeCAD, формат `.FCStd`
+- Обменная геометрия: STEP
+- Форматы визуализации: STL, OBJ, GLB
 
-The target configuration is a project brief, **not proof that every listed option was factory-installed on a particular VIN**. Verify engine, trim and equipment against vehicle-specific evidence.
+Целевая конфигурация — постановка задачи, а не доказательство заводской комплектации конкретного экземпляра. Все расхождения фиксируются, а не скрываются.
 
-## Core modeling rule
+## Кто выполняет работу
 
-Every distinct physical part is modeled as an independently identifiable component first. Components are reused as instances in subassemblies. Subassemblies are validated before integration into larger systems. The master vehicle assembly is the final stage.
+**Геометрию, CAD-файлы, скрипты построения, паспорта деталей, подсборки, общую сборку, проверки и документацию готовит ассистент.** Пользователю не требуется вручную моделировать детали или писать макросы.
 
-Do not replace real multi-part mechanisms with single illustrative solids. Repeated standard parts use one canonical part definition and multiple positioned instances.
+Пользователь при необходимости предоставляет недостающие измерения, фотографии, маркировки и результаты осмотра реального автомобиля. Это необходимо только там, где открытых документов недостаточно для достоверного восстановления формы или конфигурации.
 
-## Repository map
+Если в текущей среде нет доступного ядра FreeCAD, ассистент готовит исполняемые макросы/скрипты и проверяет их статически; фактическое исполнение CAD-модели отмечается как ожидающее запуска, а не объявляется выполненным. Никакая непроверенная геометрия не называется готовой.
 
-- `00_PROJECT/` — project definition, configuration and modeling rules
-- `01_REFERENCE_DATA/` — source register, measurements and reference material
-- `02_PART_LIBRARY/` — reusable part models organized by vehicle system
-- `03_COMPONENT_METADATA/` — part index, passports and materials
-- `04_ASSEMBLY_RELATIONS/` — interfaces, constraints and fastener mapping
-- `05_SUBASSEMBLIES/` — checked system assemblies
-- `06_MASTER_ASSEMBLY/` — final vehicle assembly, created only after subsystem validation
-- `07_VALIDATION/` — dimensional, geometric and completeness checks
-- `08_EXPORTS/` — neutral and visualization exports
-- `09_DOCUMENTATION/` — BOMs and assembly documentation
+## Обязательный принцип моделирования
 
-## CAD starting point
+Каждая уникальная физическая деталь сначала создаётся как самостоятельная модель со своим неизменным идентификатором, паспортом, материалом, размерами, интерфейсами и источниками. Затем она используется экземплярами в подсборках. Общая сборка автомобиля создаётся последней.
 
-Local FreeCAD construction macros are available:
-- [Vehicle reference datums](scripts/freecad/Create_Reference_Datums.FCMacro)
-- [VAZ-21114 engine core datums](scripts/freecad/Create_Engine_21114_Core_Datums.FCMacro)
-- [Local CAD script instructions](scripts/README.md)
+Одинаковые детали используют одну каноническую модель и несколько экземпляров. Механизмы из нескольких физических компонентов не заменяются одним условным телом.
 
-These macros create reference geometry only, not finished physical components. The vehicle survey template and protocol are under `01_REFERENCE_DATA/Measurements/`.
+## Карта репозитория
 
-## Evidence and accuracy
+- `00_PROJECT/` — постановка задачи, конфигурация, координаты и правила моделирования
+- `01_REFERENCE_DATA/` — источники, справочные размеры, измерения и материалы
+- `02_PART_LIBRARY/` — библиотека независимых деталей по системам автомобиля
+- `03_COMPONENT_METADATA/` — реестр и паспорта деталей
+- `04_ASSEMBLY_RELATIONS/` — интерфейсы, сопряжения, кинематика и крепёж
+- `05_SUBASSEMBLIES/` — проверенные подсборки
+- `06_MASTER_ASSEMBLY/` — итоговая сборка автомобиля
+- `07_VALIDATION/` — проверки геометрии, размеров и полноты
+- `08_EXPORTS/` — STEP и форматы визуализации
+- `09_DOCUMENTATION/` — ведомости, инструкции и отчёты
+- `scripts/` — автоматизация построения и проверки CAD
 
-Each part must carry traceable evidence and a confidence status. Catalog exploded views can establish component relationships, but do not by themselves establish exact geometry or dimensions. Perspective photographs are not dimensionally reliable unless calibrated.
+## Начальные макросы FreeCAD
 
-Do not present an unverified dimension, part number, material, year applicability or trim feature as confirmed.
+- [Базовые координатные плоскости автомобиля](scripts/freecad/Create_Reference_Datums.FCMacro)
+- [Базовые координатные элементы двигателя ВАЗ-21114](scripts/freecad/Create_Engine_21114_Core_Datums.FCMacro)
+- [Инструкция по CAD-скриптам](scripts/README.md)
 
-## Working principles
+Это вспомогательная геометрия, а не готовые физические детали.
 
-1. Preserve source provenance and applicability notes.
-2. Link native CAD, neutral exports and metadata using stable part IDs.
-3. Use millimetres for linear dimensions and degrees for angles unless a source requires otherwise.
-4. Validate interfaces and clearances before assembly integration.
-5. GitHub is used for versioned storage; GitHub Actions are not part of this workflow.
-6. Respect copyright and redistribution conditions for factory documents, scans and photographs.
+## Точность и достоверность
 
-Start with [Project Specification](00_PROJECT/PROJECT_SPECIFICATION.md) and [Modeling Standards](00_PROJECT/MODELING_STANDARDS.md).
+Каждая характеристика и каждая деталь получают статус достоверности и ссылку на доказательство. Запрещено выдавать приблизительные размеры, материал, номер детали или применяемость за подтверждённые. Геометрия с недостаточными данными может существовать только как явно помеченная предварительная версия.
+
+## Рабочие правила
+
+1. Вся документация, комментарии к моделям, отчёты и пользовательские инструкции ведутся на русском языке. Английские имена файлов, API, свойства FreeCAD и стандартные обозначения допускаются там, где это обеспечивает совместимость.
+2. Ассистент самостоятельно готовит модели, скрипты, паспорта, сборки и отчёты; участие пользователя требуется только для получения недостающих данных с реального автомобиля.
+3. Сохранять происхождение каждого исходного значения и ограничения его применяемости.
+4. Использовать миллиметры для линейных размеров и градусы для углов, если источник не требует иного.
+5. Проверять сопряжения и зазоры до включения детали в подсборку.
+6. GitHub используется для хранения и версионирования. GitHub Actions и другие сборочные ресурсы GitHub не используются.
+7. Соблюдать авторские права и условия распространения заводской документации, сканов и фотографий.
+
+Начать следует с [Технического задания](00_PROJECT/PROJECT_SPECIFICATION.md), [стандартов моделирования](00_PROJECT/MODELING_STANDARDS.md) и [порядка автоматизации](00_PROJECT/AUTOMATED_MODELING_WORKFLOW.md).
