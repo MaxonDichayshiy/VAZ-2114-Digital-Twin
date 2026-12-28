@@ -1,51 +1,65 @@
-# Project Specification
+# Техническое задание проекта
 
-## Objective
-Develop an auditable, high-fidelity 1:1 digital twin of the target VAZ-2114. This is an engineering model, not merely an exterior visualization.
+## Цель
+Создать проверяемый инженерный цифровой двойник конкретного автомобиля ВАЗ-2114 масштаба 1:1. Это инженерная модель, а не только внешняя визуализация.
 
-## Scope
-The intended inventory includes body-in-white, panels, reinforcements, doors and closures; exterior trim, glazing, lamps, bumpers and seals; interior structure, trim, seats and controls; engine and its intake, fuel, cooling, lubrication, ignition and exhaust systems; clutch, gearbox and driveshafts; front and rear suspension, hubs, wheels and tyres; steering; brakes; wiring, connectors and electrical equipment; fuel system; fasteners, clips, grommets and seals.
+## Объём работ
+Предусматривается моделирование кузова и усилителей, панелей, дверей и крышек, наружной отделки, стёкол, светотехники, уплотнений, интерьера, сидений и органов управления; двигателя и систем впуска, питания, охлаждения, смазки, зажигания и выпуска; сцепления, коробки передач и приводов; передней и задней подвески, ступиц, колёс и шин; рулевого управления, тормозов, электропроводки, разъёмов, электрооборудования, топливной системы, крепежа, клипс, втулок и уплотнений.
 
-Completeness is tracked by component and evidence status. The scope does not imply that components have already been identified or modeled.
+Полнота учитывается по каждой детали отдельно. Перечень не означает, что все компоненты уже идентифицированы или смоделированы.
 
-## Mandatory modeling sequence
-1. Collect and register evidence.
-2. Establish component inventory and stable part IDs.
-3. Model each unique physical part independently.
-4. Validate each part against its evidence.
-5. Reuse canonical parts as instances; do not duplicate identical geometry without reason.
-6. Build and validate small subassemblies.
-7. Integrate validated subassemblies into system assemblies.
-8. Build the master vehicle assembly last.
-9. Run completeness, dimensional, interference and export checks.
+## Обязательная последовательность
+1. Собирать и регистрировать исходные данные.
+2. Составить реестр компонентов и присвоить постоянные идентификаторы.
+3. Создавать каждую уникальную физическую деталь отдельно.
+4. Проверять каждую деталь по доступным доказательствам.
+5. Повторно использовать канонические детали как экземпляры.
+6. Создавать и проверять небольшие подсборки.
+7. Объединять проверенные подсборки в системы автомобиля.
+8. Создавать общую сборку автомобиля последней.
+9. Выполнять проверки полноты, размеров, пересечений, зазоров и экспорта.
 
-Final component geometry must not be created directly inside the master assembly. Temporary layout references are allowed only when clearly marked and excluded from finished-part counts.
+Финальная геометрия деталей не создаётся непосредственно внутри общей сборки. Временные компоновочные элементы допускаются только с явной маркировкой и не учитываются как готовые детали.
 
-## Target configuration
-- Model year: 2012
-- Engine target: VAZ-21114, 1.6 L, 8-valve
-- Trim target: Lux
-- Scale: 1:1
+## Распределение работы
+Ассистент самостоятельно:
+- исследует доступные источники и фиксирует их применимость;
+- формирует структуру компонентов и идентификаторы;
+- пишет скрипты и макросы FreeCAD;
+- создаёт самостоятельные CAD-модели деталей и их версии;
+- формирует паспорта, ведомости и документацию;
+- строит подсборки и общую сборку;
+- выполняет доступные автоматические проверки и оформляет отчёты.
 
-These are target attributes, not verified factory facts for a specific car. Record conflicts rather than silently selecting one source.
+Пользователь не обязан вручную моделировать детали или писать код. От пользователя запрашиваются только данные, которые невозможно надёжно получить из документации и доступных источников: контрольные размеры, фотографии, маркировки, осмотр и подтверждение фактической конфигурации автомобиля.
 
-## CAD and data formats
-- Native: FreeCAD `.FCStd`
-- Neutral solid exchange: STEP
-- Visualization: STL, OBJ, GLB
-- Metadata: YAML, CSV, JSON
-- Units: mm, kg, s and degrees unless stated otherwise
+Если среда исполнения FreeCAD недоступна, ассистент готовит воспроизводимые скрипты и CAD-пакеты, но отдельно указывает, что именно ещё не было фактически исполнено в FreeCAD.
 
-A mesh export is not a substitute for an editable native part model.
+## Целевая конфигурация
+- Год выпуска: 2012
+- Целевой двигатель: ВАЗ-21114, 1,6 л, 8 клапанов
+- Целевая комплектация: Люкс
+- Масштаб: 1:1
 
-## Part definition of done
-A part requires a stable ID and revision, independent native CAD file, documented local coordinate frame, units and key dimensions, material assignment or explicit unknown status, interface data where applicable, evidence references, confidence status, geometry validation and linked neutral export when required.
+Это целевые параметры, а не подтверждённые факты о конкретном экземпляре. Все спорные данные должны иметь отметку о неопределённости.
 
-## Assembly definition of done
-An assembly requires a BOM, instance placements, constraints or interface relations, revision references and a validation report. Unresolved collisions and uncertain interfaces must be documented.
+## CAD и форматы данных
+- Основной формат: FreeCAD `.FCStd`
+- Обменная геометрия: STEP
+- Визуализация: STL, OBJ, GLB
+- Метаданные: YAML, CSV, JSON
+- Единицы: мм, кг, с и градусы, если не указано иное
 
-## Accuracy policy
-Do not invent exact dimensions from perspective photographs. If exact geometry is unavailable, create a clearly labeled provisional model with uncertainty notes; never present approximation as factory-accurate geometry.
+Экспорт сетки не заменяет редактируемую исходную CAD-модель.
 
-## Current status
-The repository is a project foundation. No complete vehicle geometry, verified factory configuration or validated assembly is claimed.
+## Критерии готовности детали
+У детали должны быть постоянный ID и версия, самостоятельный исходный CAD-файл, локальная система координат, единицы и ключевые размеры, назначенный материал либо явная отметка «неизвестен», интерфейсы при необходимости, ссылки на источники, статус достоверности, отчёт геометрической проверки и связанный STEP-экспорт, если он требуется.
+
+## Критерии готовности сборки
+Сборка должна иметь ведомость компонентов, положения экземпляров, сопряжения или описание интерфейсов, версии входящих деталей и отчёт проверок. Неразрешённые пересечения и неопределённые сопряжения документируются.
+
+## Политика точности
+Нельзя восстанавливать точные размеры по непроверенным перспективным фотографиям. При недостатке данных допускается только предварительная геометрия с явным описанием допущений и неопределённости.
+
+## Текущий статус
+Репозиторий содержит подготовительную базу. Полная геометрия автомобиля, заводская конфигурация конкретного экземпляра и проверенные сборки пока не подтверждены.
