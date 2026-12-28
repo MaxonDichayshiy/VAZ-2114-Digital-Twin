@@ -1,0 +1,55 @@
+schema_version: "1.0"
+description: "Canonical metadata fields for every independently modeled physical component."
+required_fields:
+  - part_id
+  - name
+  - system
+  - revision
+  - lifecycle_status
+  - confidence
+  - units
+  - source_refs
+
+template:
+  part_id: "SYSTEM-SUBSYSTEM-PART-NNNN"
+  name: "Descriptive component name"
+  aliases: []
+  system: "UNASSIGNED"
+  subsystem: "UNASSIGNED"
+  revision: "0.1.0"
+  lifecycle_status: "planned"
+  part_type: "single_part"
+  canonical_part_id: null
+  applicability:
+    model: "VAZ-2114"
+    model_year_from: null
+    model_year_to: null
+    engine_variant: null
+    trim: null
+    market: null
+    notes: "Unknown applicability must remain explicit."
+  geometry:
+    native_file: null
+    neutral_file: null
+    local_origin: "Documented in CAD file"
+    bounding_box_mm: null
+    key_dimensions_mm: {}
+    mass_kg: null
+    volume_mm3: null
+  material:
+    designation: "UNKNOWN"
+    evidence_ref: null
+    finish: "UNKNOWN"
+  interfaces: []
+  connections: []
+  fasteners: []
+  source_refs: []
+  confidence: "UNKNOWN"
+  uncertainty_notes: []
+  validation:
+    solid_valid: null
+    dimensional_check: "not_run"
+    interface_check: "not_run"
+    collision_check: "not_applicable"
+    report: null
+  change_history: []
