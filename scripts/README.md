@@ -1,17 +1,28 @@
-# Local CAD scripts
+# Скрипты автоматизированного CAD-моделирования
 
-This project uses local FreeCAD macros for CAD generation and validation. GitHub Actions are intentionally not used.
+Проект использует скрипты и макросы FreeCAD для построения, проверки и экспорта геометрии. GitHub Actions не используются.
 
-## Vehicle and engine reference macros
+## Кто запускает и готовит модели
 
-Run `freecad/Create_Reference_Datums.FCMacro` from FreeCAD's Macro menu to create vehicle axle/envelope reference stations. Run `freecad/Create_Engine_21114_Core_Datums.FCMacro` to create the engine crank axis, provisional cylinder axes, nominal bore circles and deck-height gauge.
+Ассистент отвечает за написание и сопровождение скриптов, подготовку CAD-моделей, паспортов и отчётов. Пользователю не нужно вручную писать или редактировать макросы. Если запуск FreeCAD доступен в рабочей среде, ассистент выполняет его и проверяет результат. Если доступен только исходный код, скрипт передаётся как готовый воспроизводимый артефакт, а его фактический запуск отмечается отдельно.
 
-The macro does **not** create body panels, chassis members, suspension geometry or a finished vehicle. It creates a clearly labeled coordinate/dimension scaffold to help align future measured and factory data.
+## Начальные макросы
 
-After running either macro:
-1. Confirm document units are millimetres.
-2. Inspect the axis directions and reference points.
-3. Save as `VAZ2114_REFERENCE_DATUMS.FCStd` under a local working directory.
-4. Do not place production parts from this scaffold until datum interpretation has been validated.
+- `freecad/Create_Reference_Datums.FCMacro` — базовые плоскости и габаритные станции автомобиля.
+- `freecad/Create_Engine_21114_Core_Datums.FCMacro` — ось коленчатого вала, предварительные оси цилиндров, номинальные окружности цилиндров и контроль высоты блока.
 
-FreeCAD is required locally. The macro is not executed by GitHub.
+Эти макросы создают только справочную геометрию. Они не создают кузовные панели, детали подвески или готовый двигатель.
+
+## Требования к каждому новому генератору детали
+
+1. Создавать самостоятельный документ детали, не редактировать общую сборку.
+2. Задавать миллиметры и локальную систему координат.
+3. Добавлять паспортные свойства и ссылки на исходные данные.
+4. Строить параметрическую геометрию с осмысленными именами операций.
+5. Выполнять проверки формы, габаритов и критических интерфейсов.
+6. Сохранять исходный `.FCStd` и только после успешной проверки экспортировать STEP.
+7. Записывать отчёт о допущениях, предупреждениях и результате проверок.
+
+## Проверка начальных макросов
+
+При локальном запуске проверь единицы измерения, направление осей и положение базовых точек. Сохрани результат в рабочую папку. Нельзя считать макрос исполненным только потому, что его файл присутствует в репозитории.
