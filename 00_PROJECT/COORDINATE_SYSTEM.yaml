@@ -5,12 +5,26 @@ units:
 
 vehicle_frame:
   name: "VEHICLE"
-  origin: "Provisional: vehicle longitudinal centerline at front axle plane; replace with verified factory datum scheme."
+  origin: "Provisional intersection of front axle reference plane and longitudinal centerline at Z=0."
   x_axis: "Forward"
   y_axis: "Left"
   z_axis: "Up"
   handedness: "Right-handed"
-  status: "provisional_until_factory_datums_verified"
+  status: "provisional_reference_frame"
+
+published_reference_positions:
+  front_axle_plane_x: 0
+  rear_axle_plane_x: -2460
+  frontmost_envelope_x: 860
+  rearmost_envelope_x: -3262
+  roof_height_reference_z: 1402
+  source_id: "SRC-0006"
+  confidence: "REFERENCE_BASED"
+  notes:
+    - "Longitudinal positions are derived from published front overhang, wheelbase and rear overhang."
+    - "The frontmost and rearmost envelope points are X reference stations, not bumper surface coordinates."
+    - "Roof height is an abstract height gauge; its X/Y position is not defined."
+    - "These are nominal manual dimensions, not measured target-vehicle coordinates."
 
 conventions:
   longitudinal_centerline: "y = 0"
@@ -27,3 +41,4 @@ datum_policy:
   - "Record source and uncertainty for every master datum."
   - "Use applicable factory control points where available."
   - "Do not move the global frame without a documented coordinate-system revision."
+  - "Do not infer Y or Z coordinates from a top-view dimension chain without confirming extension-line endpoints."
