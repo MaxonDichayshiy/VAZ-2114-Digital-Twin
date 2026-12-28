@@ -6,3 +6,5 @@ ISS-0004,high,trim_equipment,Lux equipment list not yet confirmed for the target
 ISS-0005,critical,body_datums,Published dimensional drawing and B.13 control-point figure have not yet been digitized and registered as 3D coordinates,Gate B,open,Original drawing image, projection interpretation, datum definition and cross-check measurement
 ISS-0006,critical,geometry_coverage,No independently modeled CAD parts have yet passed validation,Gate C,open,Native FreeCAD part documents and validation reports
 ISS-0007,high,source_rights,Factory document reuse and redistribution permissions require review,Gate C,open,Rights assessment and permitted evidence workflow
+ISS-0008,critical,right_rear_door_geometry,Door version 0.2 is a preliminary visual reconstruction; all component geometry remains APPROXIMATE and has not been compared with the target vehicle,Gate C,open,Applicable factory drawings or calibrated measurements/scan of the target right rear door
+ISS-0009,high,right_rear_door_fitment,Door assembly interfaces and hinge/latch/glass/beam mounting locations are not validated,Gate D,open,Measured mounting coordinates, hole patterns, clearances and movement checks
