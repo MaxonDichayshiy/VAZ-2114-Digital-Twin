@@ -1,0 +1,88 @@
+# VAZ-2114 Digital Twin — reference-only datum scaffold
+# Run with FreeCAD's Macro facility. This creates construction references only.
+# Source: VAZ-2113/2114/2115 operating manual, Fig. 53, p. 47.
+# Values are nominal reference dimensions, not target-car measurements.
+# No physical body geometry is generated.
+
+import FreeCAD as App
+import Part
+import math
+
+DOC_NAME = "VAZ2114_REFERENCE_DATUMS"
+
+# Project frame: +X forward, +Y left, +Z up.
+# Origin: front axle center plane on the longitudinal centerline at Z=0.
+# X positions are derived from the published overhangs and wheelbase.
+FRONT_AXLE_X = 0.0
+FRONT_EXTREME_X = 860.0
+REAR_AXLE_X = -2460.0
+REAR_EXTREME_X = -3262.0
+REFERENCE_HEIGHT = 1402.0
+
+doc = App.newDocument(DOC_NAME)
+root = doc.addObject("App::DocumentObjectGroup", "ReferenceOnly")
+root.Label = "REFERENCE ONLY — nominal envelope and datums"
+
+def add_point(name, label, x, y, z, note):
+    obj = doc.addObject("Part::Feature", name)
+    obj.Label = label
+    obj.Shape = Part.Vertex(App.Vector(x, y, z))
+    obj.addProperty("App::PropertyString", "EvidenceStatus", "Evidence")
+    obj.EvidenceStatus = "REFERENCE_BASED"
+    obj.addProperty("App::PropertyString", "Source", "Evidence")
+    obj.Source = "Operating manual RE2115eng, Fig. 53, p. 47"
+    obj.addProperty("App::PropertyString", "Interpretation", "Evidence")
+    obj.Interpretation = note
+    root.addObject(obj)
+    return obj
+
+def add_line(name, label, p1, p2, note):
+    obj = doc.addObject("Part::Feature", name)
+    obj.Label = label
+    obj.Shape = Part.makeLine(App.Vector(*p1), App.Vector(*p2))
+    obj.addProperty("App::PropertyString", "EvidenceStatus", "Evidence")
+    obj.EvidenceStatus = "REFERENCE_BASED"
+    obj.addProperty("App::PropertyString", "Interpretation", "Evidence")
+    obj.Interpretation = note
+    root.addObject(obj)
+    return obj
+
+# Axle centers are represented on the longitudinal centerline only.
+add_point("FrontAxleDatum", "Front axle plane / centerline intersection", FRONT_AXLE_X, 0, 0,
+          "X=0 is the provisional project origin; axle track and hub center heights are not defined.")
+add_point("RearAxleDatum", "Rear axle plane / centerline intersection", REAR_AXLE_X, 0, 0,
+          "Wheelbase reference dimension 2460 mm.")
+add_point("FrontEnvelopeDatum", "Frontmost envelope reference", FRONT_EXTREME_X, 0, 0,
+          "Front overhang reference 860 mm; point is an X datum, not a bumper surface point.")
+add_point("RearEnvelopeDatum", "Rearmost envelope reference", REAR_EXTREME_X, 0, 0,
+          "Rear overhang reference 802 mm; point is an X datum, not a bumper surface point.")
+
+add_line("LongitudinalReference", "Longitudinal reference line (Y=0, Z=0)",
+         (REAR_EXTREME_X, 0, 0), (FRONT_EXTREME_X, 0, 0),
+         "Reference line only; not a chassis member.")
+add_line("WheelbaseReference", "Wheelbase 2460 mm",
+         (REAR_AXLE_X, 0, 0), (FRONT_AXLE_X, 0, 0),
+         "Nominal operating-manual dimension.")
+add_line("FrontOverhangReference", "Front overhang 860 mm",
+         (FRONT_AXLE_X, 0, 0), (FRONT_EXTREME_X, 0, 0),
+         "Nominal operating-manual dimension.")
+add_line("RearOverhangReference", "Rear overhang 802 mm",
+         (REAR_EXTREME_X, 0, 0), (REAR_AXLE_X, 0, 0),
+         "Nominal operating-manual dimension.")
+add_line("HeightGauge", "Abstract height gauge 1402 mm",
+         (0, 0, 0), (0, 0, REFERENCE_HEIGHT),
+         "Height is shown as an abstract gauge; its X position does not identify the roof high point.")
+
+doc.recompute()
+
+# Make reference objects visible and distinguishable from future physical parts.
+for obj in root.Group:
+    if hasattr(obj, "ViewObject"):
+        obj.ViewObject.LineWidth = 2.0
+        obj.ViewObject.PointSize = 8.0
+
+App.ActiveDocument = doc
+Gui.activeDocument().activeView().viewAxonometric()
+Gui.activeDocument().activeView().fitAll()
+
+print("Created reference-only VAZ-2114 datum scaffold. Save manually as FCStd.")
