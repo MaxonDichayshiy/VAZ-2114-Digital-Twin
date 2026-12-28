@@ -1,0 +1,10 @@
+parameter,value,unit,source_id,source_location,interpretation_status,confidence,notes
+overall_length,4122,mm,SRC-0006,Operating manual Fig.53 p.47,source_transcribed,REFERENCE_BASED,VAZ-2114 drawing; confirm target year/body condition
+front_overhang,860,mm,SRC-0006,Operating manual Fig.53 p.47,source_transcribed,REFERENCE_BASED,Dimension from front extremity to front wheel centre as described in source
+wheelbase,2460,mm,SRC-0006,Operating manual Fig.53 p.47,source_transcribed,REFERENCE_BASED,Nominal reference dimension; independently verify target shell
+rear_overhang,802,mm,SRC-0006,Operating manual Fig.53 p.47,source_transcribed,REFERENCE_BASED,Dimension from rear wheel centre to rear extremity as described in source
+overall_height,1402,mm,SRC-0006,Operating manual Fig.53 p.47,source_transcribed,REFERENCE_BASED,Ground-to-roof as described in source; loading/tyre condition may affect measured height
+width_dimension_A,1400,mm,SRC-0006,Operating manual Fig.53 p.47,source_transcribed_interpretation_pending,REFERENCE_BASED,Shown in front elevation; exact endpoints must be checked against original drawing image before assigning meaning
+width_dimension_B,1650,mm,SRC-0006,Operating manual Fig.53 p.47,source_transcribed_interpretation_pending,REFERENCE_BASED,Shown in front elevation; exact endpoints must be checked against original drawing image before assigning meaning
+width_dimension_C,1970,mm,SRC-0006,Operating manual Fig.53 p.47,source_transcribed_interpretation_pending,REFERENCE_BASED,Shown in front elevation; exact endpoints must be checked against original drawing image before assigning meaning
+rear_view_width_dimension,1370,mm,SRC-0006,Operating manual Fig.53 p.47,source_transcribed_interpretation_pending,REFERENCE_BASED,Shown beneath rear elevation; exact endpoints must be checked against original drawing image before assigning meaning
