@@ -1,0 +1,29 @@
+units:
+  length: "mm"
+  angle: "degree"
+  mass: "kg"
+
+vehicle_frame:
+  name: "VEHICLE"
+  origin: "Provisional: vehicle longitudinal centerline at front axle plane; replace with verified factory datum scheme."
+  x_axis: "Forward"
+  y_axis: "Left"
+  z_axis: "Up"
+  handedness: "Right-handed"
+  status: "provisional_until_factory_datums_verified"
+
+conventions:
+  longitudinal_centerline: "y = 0"
+  symmetry_plane: "XZ plane"
+  front_direction: "+X"
+  left_side: "+Y"
+  right_side: "-Y"
+  vertical_up: "+Z"
+  rotations: "Right-hand rule"
+  part_local_frames: "Each part documents its local frame; placements transform it into the parent frame."
+
+datum_policy:
+  - "Do not treat approximate published dimensions as hard CAD datums."
+  - "Record source and uncertainty for every master datum."
+  - "Use applicable factory control points where available."
+  - "Do not move the global frame without a documented coordinate-system revision."
