@@ -1,0 +1,8 @@
+issue_id,priority,topic,description,blocking_gate,status,required_evidence
+ISS-0001,critical,vehicle_identity,Exact VIN/body number and production date not yet provided or independently verified,Gate A,open,Vehicle identification data and production date
+ISS-0002,critical,engine_fitment,VAZ-21114 target is not yet confirmed on the specific 2012 car,Gate A,open,Engine stamping and VIN-linked/factory build evidence
+ISS-0003,high,gearbox_variant,Installed gearbox code and ratios not yet confirmed,Gate A,open,Gearbox marking or reliable vehicle-specific documentation
+ISS-0004,high,trim_equipment,Lux equipment list not yet confirmed for the target car,Gate A,open,Physical inspection and/or VIN-linked equipment record
+ISS-0005,critical,body_datums,Published dimensional drawing and B.13 control-point figure have not yet been digitized and registered as 3D coordinates,Gate B,open,Original drawing image, projection interpretation, datum definition and cross-check measurement
+ISS-0006,critical,geometry_coverage,No independently modeled CAD parts have yet passed validation,Gate C,open,Native FreeCAD part documents and validation reports
+ISS-0007,high,source_rights,Factory document reuse and redistribution permissions require review,Gate C,open,Rights assessment and permitted evidence workflow
