@@ -36,6 +36,15 @@ Do not replace real multi-part mechanisms with single illustrative solids. Repea
 - `08_EXPORTS/` — neutral and visualization exports
 - `09_DOCUMENTATION/` — BOMs and assembly documentation
 
+## CAD starting point
+
+Local FreeCAD construction macros are available:
+- [Vehicle reference datums](scripts/freecad/Create_Reference_Datums.FCMacro)
+- [VAZ-21114 engine core datums](scripts/freecad/Create_Engine_21114_Core_Datums.FCMacro)
+- [Local CAD script instructions](scripts/README.md)
+
+These macros create reference geometry only, not finished physical components. The vehicle survey template and protocol are under `01_REFERENCE_DATA/Measurements/`.
+
 ## Evidence and accuracy
 
 Each part must carry traceable evidence and a confidence status. Catalog exploded views can establish component relationships, but do not by themselves establish exact geometry or dimensions. Perspective photographs are not dimensionally reliable unless calibrated.
