@@ -1,0 +1,8 @@
+parameter,value,unit,source_id,source_location,confidence,modeling_use,notes
+cylinder_bore,82.0,mm,SRC-0007,Za Rulem article "Выбирай!",March 2005,CROSS_CHECKED,reference_geometry,Nominal bore; use only for reference axes until exact engine variant and drawing tolerances are established
+piston_stroke,75.6,mm,SRC-0007,Za Rulem article "Выбирай!",March 2005,CROSS_CHECKED,kinematic_reference,Stroke; crank throw radius is 37.8 mm
+block_deck_height_from_crank_axis,197.1,mm,SRC-0007,Za Rulem article "Выбирай!",March 2005,REFERENCE_BASED,reference_geometry,Height from crankshaft main-bearing axis to upper deck plane
+cylinder_pitch,89.0,mm,SRC-0008,Secondary technical dimension reference,unknown,REFERENCE_BASED,reference_geometry,Common published cylinder center spacing; verify against factory drawing before final modeling
+head_bolt_thread,M12x1.25,thread,SRC-0007,Za Rulem article "Выбирай!",March 2005,REFERENCE_BASED,interface_reference,Thread designation for cylinder-head attachment holes; thread depth and exact positions are not established here
+cylinder_count,4,count,SRC-0007,Za Rulem article "Выбирай!",March 2005,REFERENCE_BASED,layout_reference,Inline four-cylinder layout
+valve_count,8,count,SRC-0007,Za Rulem article "Выбирай!",March 2005,REFERENCE_BASED,layout_reference,Two valves per cylinder
