@@ -1,39 +1,42 @@
-# Modeling Roadmap
+# План работ по моделированию
 
-## Immediate objective
-Move from repository scaffolding to CAD-ready references and a repeatable part workflow. Do not fabricate detailed component surfaces before their geometry is supported by drawings or measurements.
+## Ближайшая цель
+Перейти от подготовительной структуры к воспроизводимому автоматическому созданию самостоятельных CAD-деталей. Не подменять реальные поверхности догадками и не начинать тяжёлую общую сборку до проверки компонентов.
 
-## Work packages
+## Этапы
 
-### WP-01 — configuration freeze
-Collect target vehicle identity and establish exact production variant. Current status: pending vehicle-specific confirmation. Keep 2012 / VAZ-21114 / Lux as target configuration only.
+### WP-01 — подтверждение конфигурации
+Установить точную модификацию автомобиля и дату выпуска. Текущий статус: ожидает подтверждения по конкретному автомобилю. Параметры 2012 / ВАЗ-21114 / Люкс пока остаются целевыми.
 
-### WP-02 — coordinate and datum baseline
-Transcribe published overall dimensions as reference values, inspect original drawing sheets, and define the project coordinate frame. Do not assign uncertain width callouts or suspension mounting coordinates from text-only extraction.
+### WP-02 — координаты и базы
+Сверить опубликованные габариты, изучить исходные чертежи и зафиксировать систему координат. Не назначать координаты точкам подвески и неоднозначным размерам ширины без проверки выносных линий.
 
-### WP-03 — first CAD reference scaffolds
-Use the FreeCAD macros under scripts/freecad to generate two reference-only documents: vehicle envelope/axle datums and VAZ-21114 core engine datums. They contain construction axes and gauges, not physical parts. Save each resulting FCStd locally and validate units/orientation before use.
+### WP-03 — начальные CAD-опоры
+Макросы в `scripts/freecad` создают справочные базы кузова и двигателя. Это не физические детали. Полученную геометрию необходимо проверить на единицы и ориентацию.
 
-### WP-04 — first supported dimensions
-The TU repair specification has been visually inspected at figure B.3 (sheet 15) and figure B.13 (sheet 24). B.3 yields rear-opening check dimensions and panel-gap tolerances; B.13 provides mounting-point identities and dimension chains. The callouts are transcribed into CSV, but their extension-line endpoints must be mapped before coordinate generation.
+### WP-04 — проверенные исходные размеры
+Размеры рисунков B.3 и B.13 технической спецификации перенесены в CSV. Перед вычислением координат необходимо однозначно установить концы размерных и выносных линий.
 
-### WP-05 — body geometry acquisition
-Use applicable factory body drawings and later a calibrated survey/scan of the target car. Prioritize body control points, door/window openings, suspension and powertrain mounting interfaces, then major panel surfaces. Keep nominal factory geometry and as-found scan geometry as separate datasets.
+### WP-05 — геометрия кузова
+Использовать применимые заводские чертежи и последующее калиброванное обследование автомобиля. Приоритет: контрольные точки кузова, проёмы дверей и окон, крепления подвески и силового агрегата, затем крупные поверхности панелей. Номинальную геометрию и фактическую геометрию конкретного автомобиля хранить раздельно.
 
-### WP-06 — first real part
-Select a simple, well-documented component only after a dimensioned source is available. Create its independent FreeCAD file, passport, STEP export and validation record. Do not start with a complex body shell assembled from guessed surfaces.
+### WP-06 — первая самостоятельная деталь
+Выбрать компонент с достаточной размерной документацией. Ассистент создаёт отдельный FreeCAD-файл, паспорт, STEP-экспорт и протокол проверки. Не начинать со сложной оболочки кузова, построенной по предположениям.
 
-### WP-07 — progressive component library
-Work by system and evidence quality. Track identified, modeled, validated and assembled counts separately. Every repeated part uses one canonical model and multiple instances.
+### WP-07 — библиотека компонентов
+Последовательно расширять библиотеку по системам и качеству доказательств. Раздельно учитывать найденные, смоделированные, проверенные и включённые в сборки детали. Повторяющиеся компоненты использовать экземплярами одной модели.
 
-## Suggested first modeling order
-1. A simple fastener or bracket with a fully dimensioned drawing.
-2. Body control-point reference geometry (not counted as a physical part).
-3. Front suspension components after exact pivot/mount coordinates are established.
-4. Engine components after the exact 21114 sub-variant and source drawings are established.
-5. Body panels and closures after the body datum and scan/drawing alignment is stable.
+### WP-08 — автоматизация полного цикла
+Создать единый формат паспорта, генератор отдельной детали, валидатор геометрии, генератор ведомостей и сборочный сценарий. Скрипты должны работать повторно и не портить ранее созданные файлы.
 
-The sequence may change when stronger source material becomes available. The acceptance criterion is evidence quality, not visual prominence.
+## Предварительный порядок моделирования
+1. Детали с однозначным чертежом и размерами.
+2. Базовые точки и поверхности кузова.
+3. Узлы передней подвески после подтверждения координат креплений.
+4. Компоненты двигателя после проверки точной модификации и доступных чертежей.
+5. Панели и закрывающие элементы после привязки к базам кузова.
 
-## Vehicle survey later
-When access to the actual car is scheduled, record vehicle identity privately, capture calibrated overall and interface measurements, photograph all sides and accessible component markings, and scan critical surfaces. Do not publish VIN, registration, owner details or identifiable documents. Record only non-identifying configuration facts in the public repository.
+Порядок может меняться при появлении более надёжных источников. Критерий выбора — доказуемость геометрии, а не внешняя заметность детали.
+
+## Обследование автомобиля позднее
+При доступе к автомобилю ассистент подготовит перечень замеров и фотосъёмки. Следует фиксировать идентификационные сведения приватно, выполнять калиброванные замеры и фотографировать маркировки доступных компонентов. VIN, регистрационные данные и документы владельца не публиковать. В открытом репозитории сохранять только необходимые неидентифицирующие сведения о конфигурации.
